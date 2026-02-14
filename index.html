@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Lumi Boo 🩷🐻</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    text-align: center;
+    color: #2c003e;
+    overflow-x: hidden;
+    background: linear-gradient(-45deg, #c3ecff, #f6d1ff, #ffe4f3, #c3ecff);
+    background-size: 400% 400%;
+    animation: skyMove 12s ease infinite;
+}
+
+@keyframes skyMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.section {
+    padding: 50px 20px;
+}
+
+h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 55px;
+}
+
+.memory-box {
+    background: rgba(255,255,255,0.5);
+    padding: 20px;
+    margin: 20px auto;
+    border-radius: 20px;
+    width: 85%;
+}
+
+/* SLIDESHOW */
+.slideshow-container {
+    position: relative;
+    max-width: 300px;
+    margin: auto;
+}
+
+.slide {
+    display: none;
+}
+
+.slide img {
+    width: 100%;
+    border-radius: 20px;
+}
+
+/* Buttons */
+button {
+    background-color: #2c003e;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    font-size: 18px;
+    border-radius: 30px;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+#secretContent {
+    display: none;
+}
+
+.countdown {
+    font-size: 26px;
+    font-weight: bold;
+}
+
+/* Floating Hearts */
+.heart {
+    position: fixed;
+    bottom: -10px;
+    font-size: 20px;
+    animation: floatUp 6s linear infinite;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-100vh); opacity: 0; }
+}
+
+/* Proposal Popup */
+#proposal {
+    display: none;
+    position: fixed;
+    top: 30%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0px 0px 20px rgba(0,0,0,0.3);
+    z-index: 999;
+}
+</style>
+</head>
+
+<body>
+
+<audio autoplay loop>
+  <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<!-- PASSWORD -->
+<div id="passwordScreen" class="section">
+<h1>🔐 Private Access</h1>
+<p>Only Lumi Boo can enter 🐻🩷</p>
+<input type="password" id="passwordInput">
+<br>
+<button onclick="checkPassword()">Enter ✈️</button>
+<p id="errorMsg"></p>
+</div>
+
+<!-- MAIN CONTENT -->
+<div id="mainContent" style="display:none;">
+
+<div class="section">
+<h1 id="typingText"></h1>
+</div>
+
+<div class="memory-box">
+<h2>Our Beautiful Memories ✨</h2>
+
+<div class="slideshow-container">
+<div class="slide"><img src="photo1.jpg"></div>
+<div class="slide"><img src="photo2.jpg"></div>
+<div class="slide"><img src="photo3.jpg"></div>
+</div>
+
+<p>No distance can reduce what I feel for you.</p>
+</div>
+
+<div class="section">
+<h2>⏳ Countdown Until I Hug You</h2>
+<div id="countdown" class="countdown"></div>
+</div>
+
+<div class="section">
+<button onclick="showSecret()">Open My Heart 💌</button>
+<div id="secretContent" class="memory-box">
+<p>You are my sky, my strength, my forever.</p>
+<p>Forever yours 🩷</p>
+<button onclick="showProposal()">Click One More Surprise 💍</button>
+</div>
+</div>
+
+</div>
+
+<!-- Proposal Popup -->
+<div id="proposal">
+<h2>Will You Always Be Mine? 💍</h2>
+<p>I choose you in every lifetime.</p>
+<button onclick="closeProposal()">Yes, Forever 🩷</button>
+</div>
+
+<script>
+
+/* PASSWORD */
+var correctPassword = "chuti patiya";
+
+function checkPassword() {
+    var input = document.getElementById("passwordInput").value.trim();
+    if(input === correctPassword) {
+        document.getElementById("passwordScreen").style.display = "none";
+        document.getElementById("mainContent").style.display = "block";
+        startTyping();
+        startSlideshow();
+    } else {
+        document.getElementById("errorMsg").innerHTML = "Wrong password Lumi Boo 🥺";
+    }
+}
+
+/* TYPING EFFECT */
+var text = "My Heart Flies With You 🩷🐻";
+var i = 0;
+function startTyping() {
+    if (i < text.length) {
+        document.getElementById("typingText").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(startTyping, 100);
+    }
+}
+
+/* SLIDESHOW */
+var slideIndex = 0;
+function startSlideshow() {
+    var slides = document.getElementsByClassName("slide");
+    for (var j = 0; j < slides.length; j++) {
+        slides[j].style.display = "none";
+    }
+    slideIndex++;
+    if (slideIndex > slides.length) { slideIndex = 1; }
+    slides[slideIndex-1].style.display = "block";
+    setTimeout(startSlideshow, 2500);
+}
+
+/* COUNTDOWN */
+var countDownDate = new Date("March 1, 2026 00:00:00").getTime();
+setInterval(function() {
+  var now = new Date().getTime();
+  var distance = countDownDate - now;
+  var days = Math.floor(distance / (1000 * 60 * 60 * 24));
+  var hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+  var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+  var seconds = Math.floor((distance % (1000 * 60)) / 1000);
+  document.getElementById("countdown").innerHTML =
+  days + "d " + hours + "h " + minutes + "m " + seconds + "s ";
+}, 1000);
+
+function showSecret() {
+    document.getElementById("secretContent").style.display = "block";
+}
+
+function showProposal() {
+    document.getElementById("proposal").style.display = "block";
+}
+
+function closeProposal() {
+    document.getElementById("proposal").style.display = "none";
+}
+
+/* Floating Hearts */
+setInterval(function(){
+    var heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "🩷";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+    document.body.appendChild(heart);
+    setTimeout(function(){ heart.remove(); }, 6000);
+}, 500);
+
+</script>
+
+</body>
+</html>
